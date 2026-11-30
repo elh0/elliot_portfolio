@@ -37,7 +37,7 @@ body:has(.release-page) {
 html body .release-page,
 html body .release-page * {
   box-sizing: border-box;
-  color: #ffffff;
+  color: var(--ink);
   font-family: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace !important;
   font-size: 11px !important;
   font-weight: 400 !important;
@@ -66,6 +66,10 @@ html body .release-page a:active {
   --row-dim: #8f8f8f;
   --row-faint: rgba(255, 255, 255, 0.42);
   --row-leader: rgba(255, 255, 255, 0.3);
+  --ink: #ffffff;
+  --row-focus: rgba(255, 255, 255, 0.85);
+  --row-box: rgba(255, 255, 255, 0.22);
+  --row-rule: rgba(255, 255, 255, 0.6);
 }
 
 /* Name bar, as on the other pages */
@@ -93,7 +97,7 @@ html body .release-page .site-nav a {
 }
 
 html body .release-page .site-nav a:hover {
-  border-bottom-color: #ffffff !important;
+  border-bottom-color: var(--ink) !important;
 }
 
 /* "Person release" and the explainer link, like "Contact" and the clock */
@@ -111,7 +115,7 @@ html body .release-page .release-intro {
 }
 
 html body .release-page .release-tools a:hover {
-  color: #ffffff !important;
+  color: var(--ink) !important;
 }
 
 .release-page .release-intro {
@@ -212,8 +216,8 @@ html body .release-page input {
   outline: 0;
   background: transparent !important;
   box-shadow: none !important;
-  color: #ffffff !important;
-  caret-color: #ffffff;
+  color: var(--ink) !important;
+  caret-color: var(--ink);
   -webkit-appearance: none;
   appearance: none;
 }
@@ -225,7 +229,7 @@ html body .release-page input::placeholder {
 
 .release-page .release-row.is-focus .release-value::after,
 .release-page .release-row.is-focus .release-label::after {
-  border-bottom-color: rgba(255, 255, 255, 0.85);
+  border-bottom-color: var(--row-focus);
 }
 
 /* Required: a small raised asterisk on the end of the grey hint, like a
@@ -259,11 +263,11 @@ html body .release-page .release-star-at {
 }
 
 html body .release-page .release-row.is-missing .release-star {
-  color: #ffffff !important;
+  color: var(--ink) !important;
 }
 
 html body .release-page .release-row.is-missing .release-action {
-  color: #ffffff !important;
+  color: var(--ink) !important;
 }
 
 /* Choices (age, agree): words, the chosen one white, like the filters */
@@ -279,7 +283,7 @@ html body .release-page .release-choice {
 
 html body .release-page .release-choice.is-on,
 html body .release-page .release-choice:hover {
-  color: #ffffff !important;
+  color: var(--ink) !important;
 }
 
 .release-page .release-choices {
@@ -308,7 +312,7 @@ html body .release-page .release-term-text {
   grid-row: 2;
   height: 120px;
   margin-top: 8px;
-  border: 1px solid rgba(255, 255, 255, 0.22);
+  border: 1px solid var(--row-box);
   touch-action: none;
   cursor: crosshair;
 }
@@ -345,7 +349,7 @@ html body .release-page .release-pad-clear {
 }
 
 html body .release-page .release-pad-clear:hover {
-  color: #ffffff !important;
+  color: var(--ink) !important;
 }
 
 html body .release-page button.release-action {
@@ -358,7 +362,7 @@ html body .release-page button.release-action {
 }
 
 html body .release-page button.release-action:hover {
-  color: #ffffff !important;
+  color: var(--ink) !important;
 }
 
 /* Send: just "Sign and send →" in the label column (6 Oct 2026) */
@@ -390,7 +394,7 @@ html body .release-page .release-send[disabled] * {
 html body .release-page .release-error {
   grid-column: 2 / span 5;
   min-height: 1.65em;
-  color: #ffffff !important;
+  color: var(--ink) !important;
 }
 
 /* Hovering fades the other rows back, as on the other pages */
@@ -518,7 +522,7 @@ html body .release-page.is-lines input {
 /* No underline either (6 Oct 2026): you just type, lined up with the
    other rows' text; a missing field's placeholder turns white. */
 html body .release-page.is-lines .release-row.is-missing input::placeholder {
-  color: #ffffff !important;
+  color: var(--ink) !important;
 }
 
 .release-page.is-lines .release-field .release-value::after {
@@ -527,7 +531,7 @@ html body .release-page.is-lines .release-row.is-missing input::placeholder {
 
 
 html body .release-page.is-lines .release-row.is-focus .release-label-text {
-  color: #ffffff !important;
+  color: var(--ink) !important;
 }
 
 .release-page.is-lines.is-phone .release-value {
@@ -545,7 +549,7 @@ html body .release-page .release-photo-note {
 
 html body .release-page .release-photo-note:hover,
 html body .release-page .release-photo-note:focus-visible {
-  color: #ffffff !important;
+  color: var(--ink) !important;
   outline: 0;
 }
 
@@ -571,12 +575,12 @@ html body .release-page .release-copy {
 html body .release-page .release-explain-link {
   display: inline-block;
   margin-bottom: 14px;
-  color: #ffffff !important;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.6) !important;
+  color: var(--ink) !important;
+  border-bottom: 1px solid var(--row-rule) !important;
 }
 
 html body .release-page .release-explain-link:hover {
-  border-bottom-color: #ffffff !important;
+  border-bottom-color: var(--ink) !important;
 }
 
 /* The answer opens under the link, sliding down from behind it */
@@ -617,7 +621,7 @@ html body .release-page .release-explain-close {
 }
 
 html body .release-page .release-explain-close:hover {
-  color: #ffffff !important;
+  color: var(--ink) !important;
 }
 
 .release-page.is-phone .release-explain-close {
@@ -657,4 +661,25 @@ html body .release-page.is-lines .release-row.is-missing input::placeholder {
 
 .release-page .release-row.is-missing .release-pad {
   border-color: var(--row-missing);
+}
+
+/* Phones open in the light theme, like the projects and contact pages
+   (Nov 30 2026). Same colours as the projects page's light theme.
+   The signature is drawn in black here (release.js); the signed PDF is
+   made from the pen strokes alone, so it's the same either way. */
+
+body:has(.release-page.is-phone) {
+  background: #f8f8f8 !important;
+  color: #000000 !important;
+}
+
+.release-page.is-phone {
+  --ink: #000000;
+  --row-dim: rgba(0, 0, 0, 0.55);
+  --row-faint: rgba(0, 0, 0, 0.35);
+  --row-leader: rgba(0, 0, 0, 0.3);
+  --row-focus: rgba(0, 0, 0, 0.85);
+  --row-box: rgba(0, 0, 0, 0.22);
+  --row-rule: rgba(0, 0, 0, 0.42);
+  --row-missing: #d92d20;
 }

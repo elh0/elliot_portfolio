@@ -15,7 +15,7 @@
 
   /* Load the release.css this script was written for, in case GitHub Pages
      still has an older copy cached (as contact.js does). Bump with changes. */
-  var STYLE_VERSION = "2026-10-06-m";
+  var STYLE_VERSION = "2026-11-30-a";
   (function loadMatchingStyles() {
     var script = document.currentScript;
     if (!script || !script.src) return;
@@ -837,7 +837,8 @@
         context.lineWidth = 1.6;
         context.lineCap = "round";
         context.lineJoin = "round";
-        context.strokeStyle = "#ffffff";
+        /* Black pen on the light (phone) theme, white on black */
+        context.strokeStyle = page.classList.contains("is-phone") ? "#000000" : "#ffffff";
         if (keep) {
           var image = new Image();
           image.onload = function () { context.drawImage(image, 0, 0, box.width, box.height); };

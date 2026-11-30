@@ -389,6 +389,8 @@ async function release(b) {
     await c.route(/formsubmit\.co/, async (route) => { posted = { url: route.request().url(), body: route.request().postDataBuffer() }; await route.fulfill({ status: 302, headers: { location: base + '/release?signed=1' } }); });
     const p = await c.newPage(); const errors = []; p.on('pageerror', e => errors.push(e.message));
     await p.goto(base + q); await wait(p, 800);
+    const theme = await p.evaluate(() => ({ bg: getComputedStyle(document.body).backgroundColor, ink: getComputedStyle(document.querySelector('.release-page')).getPropertyValue('--ink').trim() }));
+    check(name + (name.includes('desktop') ? ': opens white on black' : ': opens in light mode'), name.includes('desktop') ? (theme.bg === 'rgb(0, 0, 0)' && theme.ink === '#ffffff') : (theme.bg === 'rgb(248, 248, 248)' && theme.ink === '#000000'), theme);
     const r = await p.evaluate(() => ({
       phone: document.querySelector('.release-page').classList.contains('is-phone'),
       fields: document.querySelectorAll('.release-field .release-number').length, // 10 numbered (2 for under-18s only), agree, date
@@ -430,7 +432,7 @@ async function release(b) {
     await p.mouse.move(box.x + 20, box.y + box.height * 0.6); await p.mouse.down();
     await p.mouse.move(box.x + 120, box.y + box.height * 0.3, { steps: 10 }); await p.mouse.up();
     await p.locator('.release-send').click(); await wait(p, 1500);
-    check(name + ': turns everything still needed red, and shows the guardian rows for under-18s', e1 === 'Please fill in the parts in red.' && red1.rows === 6 && red1.agree === 'rgb(255, 90, 79)' && e2 === 'Please fill in the parts in red.' && red2 === 2 && guardian, { e1, red1, e2, red2, guardian });
+    check(name + ': turns everything still needed red, and shows the guardian rows for under-18s', e1 === 'Please fill in the parts in red.' && red1.rows === 6 && red1.agree === (name.includes('desktop') ? 'rgb(255, 90, 79)' : 'rgb(217, 45, 32)') && e2 === 'Please fill in the parts in red.' && red2 === 2 && guardian, { e1, red1, e2, red2, guardian });
     const body = posted ? posted.body.toString('latin1') : '';
     check(name + ': sends to FormSubmit with the signed PDF attached, then says thanks', !!posted && posted.url === 'https://formsubmit.co/elliotholbrow@gmail.com' && body.includes('Test Person') && /filename="release_person_test-person_\d{4}-\d\d-\d\d\.pdf"/.test(body) && body.includes('%PDF-1.4') && body.includes('/DCTDecode') && body.includes('person-release v1.1') && /\/release\?signed=1$/.test(p.url()) && (await p.textContent('.release-form')).startsWith('Signed'), posted && posted.url);
     if (posted) require('fs').writeFileSync(shot(name.replace(/\W+/g, '-')).replace(/png$/, 'pdf'), Buffer.from(body.slice(body.indexOf('%PDF'), body.indexOf('%%EOF') + 6), 'latin1'));
