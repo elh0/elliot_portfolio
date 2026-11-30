@@ -35,11 +35,17 @@ body:has(.contact-page) {
   background: transparent !important;
 }
 
+/* Ink colour: white on black; phones open in the light theme (end of file) */
+
+.contact-page {
+  --ink: #ffffff;
+}
+
 /* Same type as the homepage: 11px monospace, everywhere on the page */
 
 html body .contact-page,
 html body .contact-page * {
-  color: #ffffff;
+  color: var(--ink);
   font-family: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace !important;
   font-size: 11px !important;
   font-weight: 400 !important;
@@ -87,7 +93,7 @@ html body .contact-page .site-nav a {
 
 html body .contact-page .site-nav a.is-current,
 html body .contact-page .site-nav a:hover {
-  border-bottom-color: #ffffff !important;
+  border-bottom-color: var(--ink) !important;
 }
 
 /* Contact rows: label under the name, value under "Cinematographer,
@@ -107,7 +113,7 @@ html body .contact-page .site-nav a:hover {
   box-sizing: border-box;
   width: 100%;
   padding: 0 !important;
-  color: #ffffff !important;
+  color: var(--ink) !important;
   transition: color 240ms ease;
 }
 
@@ -125,7 +131,7 @@ html body .contact-page .site-nav a:hover {
 .contact-page .contact-value {
   grid-column: 2 / span 2;
   min-width: 0;
-  color: #ffffff !important;
+  color: var(--ink) !important;
   overflow-wrap: anywhere;
   transition: color 240ms ease;
 }
@@ -133,11 +139,11 @@ html body .contact-page .site-nav a:hover {
 @media (hover: hover) and (pointer: fine) {
   .contact-page .contact-list:hover .contact-row:not(:hover) .contact-value,
   .contact-page .contact-list:hover .contact-row:not(:hover) .contact-label {
-    color: rgba(255, 255, 255, 0.42) !important;
+    color: var(--row-faint) !important;
   }
 
   .contact-page .contact-row:hover .contact-label {
-    color: #ffffff !important;
+    color: var(--ink) !important;
   }
 }
 
@@ -271,6 +277,7 @@ html.mobile .contact-page .site-nav a:hover {
   --row-dim: #8f8f8f;
   --row-faint: rgba(255, 255, 255, 0.42);
   --row-leader: rgba(255, 255, 255, 0.3);
+  --row-rule: rgba(255, 255, 255, 0.4);
 }
 
 .contact-page .contact-tools {
@@ -287,7 +294,7 @@ html.mobile .contact-page .site-nav a:hover {
 }
 
 html body .contact-page .contact-clock-time {
-  color: #ffffff !important;
+  color: var(--ink) !important;
 }
 
 .contact-page .contact-list.is-built {
@@ -333,7 +340,7 @@ html body .contact-page .contact-number {
 
 html body .contact-page .contact-row .contact-label {
   grid-column: 2;
-  color: #ffffff !important;
+  color: var(--ink) !important;
 }
 
 .contact-page .contact-row .contact-value {
@@ -376,7 +383,7 @@ html body .contact-page .contact-action {
 
 html body .contact-page .contact-row.is-copied .contact-action,
 html body .contact-page .contact-project:hover {
-  color: #ffffff !important;
+  color: var(--ink) !important;
 }
 
 html body .contact-page .contact-project {
@@ -411,7 +418,7 @@ html body .contact-page a.contact-title {
   }
 
   html body .contact-page .contact-titles:hover a.contact-title:hover {
-    color: #ffffff !important;
+    color: var(--ink) !important;
   }
 }
 
@@ -438,7 +445,7 @@ html body .contact-page .contact-footer-label {
 }
 
 html body .contact-page .contact-footer a {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.4) !important;
+  border-bottom: 1px solid var(--row-rule) !important;
 }
 
 /* Hovering fades the other rows back, as on the project list */
@@ -449,7 +456,7 @@ html body .contact-page .contact-footer a {
   }
 
   html body .contact-page .contact-list .contact-row:hover .contact-action {
-    color: #ffffff !important;
+    color: var(--ink) !important;
   }
 }
 
@@ -529,5 +536,28 @@ html.mobile .contact-page .contact-action {
     flex-direction: column;
     gap: 0.1rem;
     margin-top: 3rem;
+  }
+}
+
+/* Phones open in the light theme, like the projects page (Nov 30 2026,
+   Elliot: "site wide start it white on mobile"). Same colours as the
+   projects page's light theme in home.css. */
+
+@media (max-width: 767px), (hover: none) and (pointer: coarse) and (max-height: 500px) {
+  body:has(.contact-page) {
+    background: #f8f8f8 !important;
+    color: #000000 !important;
+  }
+
+  .contact-page {
+    --ink: #000000;
+    --row-dim: rgba(0, 0, 0, 0.55);
+    --row-faint: rgba(0, 0, 0, 0.35);
+    --row-leader: rgba(0, 0, 0, 0.3);
+    --row-rule: rgba(0, 0, 0, 0.42);
+  }
+
+  html body .contact-page .site-role {
+    color: var(--row-dim) !important;
   }
 }
