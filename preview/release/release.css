@@ -676,7 +676,8 @@ body:has(.release-page.is-phone) {
 .release-page.is-phone {
   --ink: #000000;
   --row-dim: rgba(0, 0, 0, 0.55);
-  --row-faint: rgba(0, 0, 0, 0.35);
+  /* a touch darker than the projects page: the terms must be easy to read */
+  --row-faint: rgba(0, 0, 0, 0.45);
   --row-leader: rgba(0, 0, 0, 0.3);
   --row-focus: rgba(0, 0, 0, 0.85);
   --row-box: rgba(0, 0, 0, 0.22);
