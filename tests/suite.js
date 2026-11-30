@@ -158,6 +158,7 @@ async function desktop(b) {
   s = await state(p);
   check('desktop: clicking a frame opens it in the list and plays', s.open === 9 && s.playing && s.hash === '#bladee-blondie', s);
 
+  check('desktop: opens in dark mode', await p.evaluate(() => !document.querySelector('[id="X1134136285"]').classList.contains('is-light-theme')));
   // light theme
   await p.locator('details[open] .video-theme-toggle').click(); await wait(p, 400);
   const light = await p.evaluate(() => ({ bg: getComputedStyle(document.body).backgroundColor, row: getComputedStyle(document.querySelector('details[open] summary .project-title-text')).color, dim: getComputedStyle(document.querySelector('.project-columns span')).color, name: getComputedStyle(document.querySelector('.site-name')).color }));
@@ -198,6 +199,7 @@ async function phone(b, name, opts, sideways) {
   });
   check(name + ': rows show number, title, director', look.shown.join('|') === '01|On x Sky High Goods FW26|Jack Davison' && look.cols === 'none', look);
   check(name + ': no intro reel', !look.intro);
+  check(name + ': opens in light mode', await p.evaluate(() => document.querySelector('[id="X1134136285"]').classList.contains('is-light-theme') && getComputedStyle(document.body).backgroundColor === 'rgb(248, 248, 248)'));
   check(name + ': no horizontal scroll', !(await state(p)).overflow);
   const bar = await p.evaluate(() => {
     const links = [...document.querySelectorAll('.site-nav a')].filter(a => getComputedStyle(a).display !== 'none');

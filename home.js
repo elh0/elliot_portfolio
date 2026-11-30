@@ -882,7 +882,9 @@
  }
 
  rebuildProjectThemeControls();
- setPortfolioTheme("dark");
+ /* Phones open in light mode (Nov 30 2026, Elliot); desktop opens dark.
+    The toggle still switches either way. */
+ setPortfolioTheme(window.matchMedia(PHONE_QUERY).matches ? "light" : "dark");
 
   function supportsProjectPreview() {
     return window.matchMedia(
