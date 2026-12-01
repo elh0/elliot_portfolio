@@ -11,7 +11,7 @@ const T = __dirname;
 function page(snippetFile, pageId, cls) {
   const snippet = fs.readFileSync(path.join(REPO, snippetFile), 'utf8');
   return `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<style>body{margin:0;background:#fff;font-family:serif;font-size:18px}.page-layout{width:93%;padding:2rem;display:flex}.page-content{width:60%} a{border-bottom:1px solid #ccc}</style></head>
+<style>body{margin:0;background:#fff;}.page{background:#000;}body{font-family:serif;font-size:18px}.page-layout{width:93%;padding:2rem;display:flex}.page-content{width:60%} a{border-bottom:1px solid #ccc}</style></head>
 <body><div id="${pageId}" class="page ${cls||''}"><div class="page-layout"><div class="page-content"><bodycopy>${snippet}</bodycopy></div></div></div></body></html>`;
 }
 

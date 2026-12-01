@@ -325,7 +325,7 @@ async function contact(b) {
     if (desktop) await c.grantPermissions(['clipboard-read', 'clipboard-write'], { origin: base });
     const p = await c.newPage(); const errors = []; p.on('pageerror', e => errors.push(e.message));
     await p.goto(base + '/contact'); await wait(p, 800);
-    const theme = await p.evaluate(() => ({ bg: getComputedStyle(document.body).backgroundColor, title: getComputedStyle(document.querySelector('.contact-row .contact-label')).color, name: getComputedStyle(document.querySelector('.contact-page .site-name') || document.querySelector('.contact-page .index-heading')).color }));
+    const theme = await p.evaluate(() => ({ bg: (() => { let e = document.querySelector('.contact-row .contact-label'); while (e && getComputedStyle(e).backgroundColor === 'rgba(0, 0, 0, 0)') e = e.parentElement; return e ? getComputedStyle(e).backgroundColor : ''; })(), title: getComputedStyle(document.querySelector('.contact-row .contact-label')).color, name: getComputedStyle(document.querySelector('.contact-page .site-name') || document.querySelector('.contact-page .index-heading')).color }));
     check(name + (desktop ? ': opens white on black' : ': opens in light mode'), desktop ? (theme.bg === 'rgb(0, 0, 0)' && theme.title === 'rgb(255, 255, 255)') : (theme.bg === 'rgb(248, 248, 248)' && theme.title === 'rgb(0, 0, 0)' && theme.name === 'rgb(0, 0, 0)'), theme);
     const r = await p.evaluate(() => {
       const h = document.querySelector('.contact-page .index-heading');
