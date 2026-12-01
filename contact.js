@@ -210,7 +210,11 @@
         }
         return "";
       };
-      return { time: get("hour") + ":" + get("minute"), zone: get("timeZoneName") };
+      /* Some browsers say "GMT+0" / "GMT+1" instead of "GMT" / "BST" */
+      var zone = get("timeZoneName");
+      if (/^(GMT|UTC)([+-]0(:00)?)?$/.test(zone)) zone = "GMT";
+      else if (/^(GMT|UTC)\+1(:00)?$/.test(zone)) zone = "BST";
+      return { time: get("hour") + ":" + get("minute"), zone: zone };
     } catch (error) {
       return null;
     }
