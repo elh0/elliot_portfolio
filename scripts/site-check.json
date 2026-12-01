@@ -1,0 +1,8 @@
+{
+  "pages": [
+    { "url": "https://elliot.onl/projects", "expect": [{ "selector": "details.project-item", "min": 10 }] },
+    { "url": "https://elliot.onl/contact", "expect": [{ "selector": ".contact-row", "min": 5 }] },
+    { "url": "https://elliot.onl/release?type=person&date=1%20Dec%202026&place=London&what=Site%20check", "expect": [{ "selector": ".release-field", "min": 5 }] },
+    { "url": "https://elliot.onl/" }
+  ]
+}
