@@ -549,6 +549,14 @@ html.mobile .contact-page .contact-action {
     color: #000000 !important;
   }
 
+  /* Cargo paints the page itself black (its page background setting), so
+     clear it or the black text sits on black (outage 1 Dec 2026). */
+  .page:has(.contact-page),
+  .page-layout:has(.contact-page),
+  .page-content:has(.contact-page) {
+    background: transparent !important;
+  }
+
   .contact-page {
     --ink: #000000;
     --row-dim: rgba(0, 0, 0, 0.55);
