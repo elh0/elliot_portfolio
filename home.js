@@ -150,6 +150,18 @@
     markup is built from this, so nothing needs pasting into Cargo. */
  var PROJECTS = [
     {
+      title: "Joe James - Back Together",
+      category: "Music",
+      director: "Uncanny",
+      format: "",
+      videos: [
+      /* PLACEHOLDER: swap in the Vimeo file link, poster, ratio and time once uploaded. */
+      { src: "https://player.vimeo.com/progressive_redirect/playback/PLACEHOLDER/rendition/1080p/file.mp4",
+        poster: "https://i.ytimg.com/vi/fvkOfDFMn6s/maxresdefault.jpg",
+        ratio: "3840 / 1080", time: "4:06", duration: 245.946 }
+      ]
+    },
+    {
       title: "On x Sky High Goods FW26",
       category: "Fashion",
       director: "Jack Davison",
